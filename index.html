@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Hava Durumu Uygulaması</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Hava Durumu </h1>
+</header>
+<div class="cizgi"></div>
+<style>
+.cizgi {
+  width: 90%;
+  height: 5px;
+  background-color: #5d6d99;
+  margin: 30px auto;
+}
+</style>
+
+<section class="search">
+  <input type="text" id="searchInput" placeholder="Şehir adı giriniz.">
+  <button id="searchBtn">GÖSTER</button>
+</section>
+
+<p id="status"></p>
+
+<section id="cardList" class="cards"></section>
+
+<section id="detail" class="detail hidden"></section>
+<div class="cizgi"></div>
+<style>
+.cizgi {
+  width: 90%;
+  height: 6px;
+  background-color: #5d6d99;
+  margin: 30px auto;
+}
+</style>
+<footer>
+  <h3>Hakkımızda</h3>
+  <p>Yapmış olduğumuz bu projede API den veri çekerek verileri tek bir html sayfasında gösteren bir web uygulaması geliştirmek</p>
+  <h3>İletişim</h3>
+  <p>sudenazkiret@gmail.com</p>
+</footer>
+
+<script>
+const cardList = document.getElementById("cardList");
+const statusText = document.getElementById("status");
+const detail = document.getElementById("detail");
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+
+let weatherData = null;
+
+searchBtn.addEventListener("click", () => {
+  const city = searchInput.value.trim();
+  if (city === "") return;
+
+  fetchWeather(city);
+});
+
+async function fetchWeather(city) {
+  try {
+    statusText.textContent = "Yükleniyor...";
+    cardList.innerHTML = "";
+    detail.classList.add("hidden");
+
+    const res = await fetch(`https://wttr.in/${city}?format=j1`);
+
+    if (!res.ok) {
+      throw new Error("API Hatası");
+    }
+
+    const data = await res.json();
+    weatherData = data;
+    statusText.textContent = "";
+    displayWeather(city, data);
+
+  } catch (error) {
+    statusText.textContent = "HATA OLUŞTU";
+    console.error(error);
+  }
+}
+
+function displayWeather(city, data) {
+  const current = data.current_condition[0];
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <h3>${city.toUpperCase()}</h3>
+    <p>SICAKLIK: ${current.temp_C}°C</p>
+    <p>DURUM: ${current.weatherDesc[0].value}</p>
+    <button>DETAY GÖSTER</button>
+  `;
+
+  card.querySelector("button").addEventListener("click", () => {
+    showDetail(city, current);
+  });
+
+  cardList.appendChild(card);
+}
+
+function showDetail(city, current) {
+  detail.classList.remove("hidden");
+  detail.innerHTML = `
+    <h2>${city.toUpperCase()} DETAY</h2>
+    <p>HİSSEDİLEN SICAKLIK: ${current.FeelsLikeC}°C</p>
+    <p>NEM ORANI: %${current.humidity}</p>
+    <button onclick="closeDetail()">KAPAT</button> `;
+}
+
+function closeDetail() {
+  detail.classList.add("hidden");
+}
+
+</script>
+</body>
+</html>

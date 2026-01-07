@@ -1,0 +1,53 @@
+body {
+  
+  background:  rgb(123, 156, 186);
+   margin: 0;
+}
+
+header {
+  background: rgb(123, 156, 186);
+  color:  rgb(56, 82, 106);
+  padding: 20px;
+  text-align: center;
+}
+
+.search {
+  text-align: center;
+  margin: 20px;
+}
+
+input {
+  padding: 8px;
+  width: 200px;
+}
+
+button {
+  padding: 8px 12px;
+  cursor: pointer;
+  background-color:rgb(121, 148, 179) ;
+  color: #1f4365;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.card {
+  background: rgb(130, 182, 232);
+  width: 260px;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.detail {
+  background: #a5c9e7;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.hidden {
+  display: none;
+}
